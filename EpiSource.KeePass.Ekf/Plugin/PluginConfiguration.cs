@@ -18,6 +18,7 @@ namespace EpiSource.KeePass.Ekf.Plugin {
         private const string configKeyUnblockerBootstrapMode = "EpiSource.KeePass.Ekf.UnblockerBootstrapMode";
         private const string configKeyUseNativePinDialog = "EpiSource.KeePass.Ekf.UseNativePinDialog";
         private const string configKeyPreferredEkfStore = "EpiSource.KeePass.Ekf.PreferredEkfStore";
+        private const string configKeyRememberPinMode = "EpiSource.KeePass.Ekf.RememberPinMode";
 
         public PluginConfiguration(AceCustomConfig keypassCustomConfig, CommandLineArgs cmdArgs) {
             this.AllocConsole = cmdArgs["alloc-console"] != null;
@@ -50,6 +51,12 @@ namespace EpiSource.KeePass.Ekf.Plugin {
                 keypassCustomConfig.SetString(configKeyPinStoreKey, MemUtil.ByteArrayToHexString(keyBytes));
             }
             this.PinStoreKey = PortableProtectedBinary.Move(keyBytes);
+
+            RememberPinMode rememberPinMode;
+            if (!Enum.TryParse(keypassCustomConfig.GetString(configKeyRememberPinMode), true, out rememberPinMode)) {
+                rememberPinMode = RememberPinMode.ENABLED;
+            }
+            this.RememberPinMode = rememberPinMode;
         }
         
         /// <summary>
@@ -129,6 +136,14 @@ namespace EpiSource.KeePass.Ekf.Plugin {
         ///    used as fallback.
         /// </summary>
         public EkfStorePrecedence PreferredEkfStore {
+            get;
+            private set;
+        }
+        
+        /// <summary>
+        /// Configures the remember pin feature of the custom smartcard pin dialog.
+        /// </summary>
+        public RememberPinMode RememberPinMode {
             get;
             private set;
         }

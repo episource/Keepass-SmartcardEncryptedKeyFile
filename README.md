@@ -56,7 +56,7 @@ If you use `EXTERNAL` key file storage, remember to copy the `.ekf` file along w
 <br/>![Unlock database using smartcard: Waiting for smartcard](./doc/unlock-database-using-smartcard_waiting.png)
     1. You will likely need to enter a PIN to unlock the smartcard. If so, the following dialog appears:
     <br/>![Unlock database using smartcard: PIN input](./doc/unlock-database-using-smartcard_pin.png)
-    <br/>Choosing `Remember PIN` stores the PIN in the Windows credential store. The stored PIN is encrypted with a per-instance key stored in the KeePass configuration file. This is useful, for example, when using a YubiKey where only the button should be needed to unlock the key.
+    <br/>Choosing `Remember PIN` stores the PIN in the Windows credential store. The stored PIN is encrypted with a per-instance key stored in the KeePass configuration file. This is useful, for example, when using a YubiKey where only the button should be needed to unlock the key. It is recommended to use this feature only for tokens with user presence sensor. 
     2. When using a YubiKey or similar device, you might need to confirm the private key operation by pressing a hardware button. YubiKeys like the one shown below blink while waiting for confirmation.
     <br/>![Unlock database using smartcard: YubiKey button](./doc/unlock-database-using-smartcard_yubikey.png)
 7. Done: assuming the correct `Master Password` was entered, the database is now unlocked!
@@ -207,6 +207,32 @@ Add the snippet below to `KeePass.config.xml` to revert to the Windows built-in 
     </Custom>
 </Configuration>
 ```
+
+## Disable the Remember PIN Feature
+
+By default, the custom PIN prompt allows users to remember their PIN. You can disable this feature using the advanced configuration options in `KeePass.config.xml`.
+
+The following values are supported for `EpiSource.KeePass.Ekf.RememberPinMode`:
+
+- `ENABLED` (default): Enables the Remember PIN feature.
+- `DISABLED`: Disables the Remember PIN feature.
+- `DISABLED_CLEAR_ON_START`: Disables the Remember PIN feature and clears all PINs previously remembered by this plugin instance on startup.
+
+To configure this behavior, add or update the following entry in `KeePass.config.xml`:
+
+```xml
+<Configuration>
+    <Custom>
+        ...
+        <Item>
+            <Key>EpiSource.KeePass.Ekf.RememberPinMode</Key>
+            <Value>DISABLED</Value>
+        </Item>
+        ...
+    </Custom>
+</Configuration>
+```
+
 ## Require strict RFC5753 (ECC) parameters
 [RFC5753](https://datatracker.ietf.org/doc/rfc5753/) recommends parameters for the key-agree scheme used with ECC encryption.
 Setting the option below configures the plugin to strictly adhere to these recommendations.

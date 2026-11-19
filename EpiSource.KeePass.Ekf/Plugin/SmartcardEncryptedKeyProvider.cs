@@ -31,6 +31,7 @@ namespace EpiSource.KeePass.Ekf.Plugin {
         private readonly PluginConfiguration configuration;
         private readonly ProtectedWinCred rememberedSmartcardPinStore;
         private readonly UIFactory uiFactory;
+        private readonly String storedPinTargetNamePrefix;
 
         private KeyEncryptionRequest pendingKeyToSave = null;
 
@@ -43,6 +44,11 @@ namespace EpiSource.KeePass.Ekf.Plugin {
             this.configuration = new PluginConfiguration(this.pluginHost.CustomConfig, this.pluginHost.CommandLineArgs);
             if (this.configuration.AllocConsole) {
                 NativeForms.AllocConsole();
+            }
+            
+            this.storedPinTargetNamePrefix = "KeePass.EKF@" + this.configuration.PinStoreKeyId;
+            if (this.configuration.RememberPinMode == RememberPinMode.DISABLED_CLEAR_ON_START) {
+                WinCred.GetAllGenericCredentials(this.storedPinTargetNamePrefix + "*").ForEach(cred => WinCred.DeleteGenericCredential(cred.TargetName));
             }
             
             this.uiFactory = new UIFactory(this.configuration);
@@ -193,12 +199,14 @@ namespace EpiSource.KeePass.Ekf.Plugin {
                 return null;
             }
 
-            var storedPinTargetName = "KeePass.EKF@" + this.configuration.PinStoreKeyId + ".Cert:" + recipient.Certificate.Thumbprint + ":" + recipient.Certificate.Subject;
+            var storedPinTargetName = this.storedPinTargetNamePrefix + ".Cert:" + recipient.Certificate.Thumbprint + ":" + recipient.Certificate.Subject;
             storedPinTargetName = storedPinTargetName.Length > WinCred.MaxTargetNameLength ? storedPinTargetName.Substring(0, WinCred.MaxTargetNameLength) : storedPinTargetName;
             
             // start with remembered pin or null (if not found)
             // null: an attempt is made to access the smart card without pin. This works if the card is already unlocked.
-            var pin = this.configuration.UseNativePinDialog ? null : this.rememberedSmartcardPinStore.ReadProtectedPassword(storedPinTargetName);
+            var pin = this.configuration.UseNativePinDialog || this.configuration.RememberPinMode != RememberPinMode.ENABLED 
+                ? null : this.rememberedSmartcardPinStore.ReadProtectedPassword(storedPinTargetName);
+            
             PinPromptDialogFactory.PinPromptDialogResult pinPromptResult = null;
             while (pinPromptResult == null || !pinPromptResult.IsCanceled) { // retry on wrong pin
                 if (pinPromptResult != null) {

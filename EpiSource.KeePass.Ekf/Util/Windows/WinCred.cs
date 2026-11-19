@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Runtime.InteropServices;
 
@@ -10,6 +12,33 @@ namespace EpiSource.KeePass.Ekf.Util.Windows {
         public static bool DeleteGenericCredential(string targetName) {
             return PinvokeUtil.DoPinvokeWithException(() => CredDeleteW(targetName, CredType.GENERIC, 0),
                 r => r.Result || r.Win32ErrorCode == (int)WinCredErrorCode.ERROR_NOT_FOUND);
+        }
+
+        public static List<GenericCredential> GetAllGenericCredentials(string filter = null) {
+            var count = 0;
+            var credentials = IntPtr.Zero;
+            PinvokeUtil.DoPinvokeWithException(() => CredEnumerateW(filter, CredEnumerateFlags.NONE, out count, out credentials),
+                r => r.Result || r.Win32ErrorCode == (int) WinCredErrorCode.ERROR_NOT_FOUND);
+
+            try {
+                var result = new List<GenericCredential>();
+
+                for (var i = 0; i < count; ++i) {
+                    var credentialPtr = Marshal.ReadIntPtr(credentials, i * IntPtr.Size);
+                    var credential = Marshal.PtrToStructure<NativeCredential>(credentialPtr);
+
+                    if (credential.Type == CredType.GENERIC) {
+                        result.Add(credential.ToGenericCredential());
+                    }
+                }
+
+                return result;
+            }
+            finally {
+                if (credentials != IntPtr.Zero) {
+                    CredFree(credentials);
+                }
+            }
         }
         
         public static GenericCredential ReadGenericCredential(string targetName) {

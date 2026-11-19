@@ -130,6 +130,7 @@
     <Compile Include="Plugin\EkfStorePrecedence.cs" />
     <Compile Include="Plugin\KeyFormatExtension.cs" />
     <Compile Include="Plugin\PluginConfiguration.cs" />
+    <Compile Include="Plugin\RememberPinMode.cs" />
     <Compile Include="Plugin\SmartcardEncryptedKeyFileExt.cs" />
     <Compile Include="Plugin\SmartcardEncryptedKeyProvider.cs" />
     <Compile Include="Plugin\VirtualKeyFileExtension.cs" />

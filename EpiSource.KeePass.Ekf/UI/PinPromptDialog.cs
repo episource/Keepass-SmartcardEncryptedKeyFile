@@ -2,6 +2,8 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 
+using EpiSource.KeePass.Ekf.Plugin;
+
 using Episource.KeePass.EKF.Resources;
 
 using EpiSource.KeePass.Ekf.Util;
@@ -13,10 +15,13 @@ namespace EpiSource.KeePass.Ekf.UI {
         private sealed partial class PinPromptDialog : Form, IGwmWindow {
 
             private static readonly PinPromptDialogResult CancelledResult = new PinPromptDialogResult(null, false);
-
+            
+            private readonly RememberPinMode rememberPinMode;
             internal PinPromptDialogResult result = CancelledResult;
 
-            internal PinPromptDialog(Form owner, string description, bool isRetry) {
+            internal PinPromptDialog(Form owner, string description, bool isRetry, RememberPinMode rememberPinMode) {
+                this.rememberPinMode = rememberPinMode;
+                
                 if (owner != null) {
                     this.Owner = owner;
                 }
@@ -153,6 +158,7 @@ namespace EpiSource.KeePass.Ekf.UI {
                 mainLayout.SetColumnSpan(buttonsLayout, mainLayout.ColumnCount - 2);
 
                 var cbRememberPin = new CheckBox();
+                cbRememberPin.Enabled = this.rememberPinMode == RememberPinMode.ENABLED;
                 cbRememberPin.Text = Strings.PinPromptDialog_RememberPin;
                 buttonsLayout.Controls.Add(cbRememberPin, 0, 0);
 

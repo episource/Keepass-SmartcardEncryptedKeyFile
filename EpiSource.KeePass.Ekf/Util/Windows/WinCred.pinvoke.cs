@@ -12,6 +12,9 @@ namespace EpiSource.KeePass.Ekf.Util.Windows {
         [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         private static extern bool CredDeleteW(string target, CredType type, int flagsMustBeZero);
         
+        [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern bool CredEnumerateW(string filter, CredEnumerateFlags flags, out int count, out IntPtr credentials);
+        
         [DllImport("advapi32.dll", SetLastError = false)]
         private static extern void CredFree(IntPtr credential);
         
@@ -37,6 +40,13 @@ namespace EpiSource.KeePass.Ekf.Util.Windows {
                 }
                 return Marshal.PtrToStructure<NativeCredential>(this.handle).ToGenericCredential();
             }
+        }
+        
+        /// https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-credenumeratew
+        [Flags]
+        private enum CredEnumerateFlags {
+            NONE = 0,
+            ALL_CREDENTIALS = 1
         }
         
         /// https://learn.microsoft.com/en-us/windows/win32/api/wincred/ns-wincred-credentiala

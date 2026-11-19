@@ -8,7 +8,7 @@ namespace EpiSource.KeePass.Ekf.UI {
             this.pluginConfiguration = pluginConfiguration;
 
             this.EditEncryptedKeyFileDialog = new EditEncryptedKeyFileDialogFactory(this);
-            this.PinPromptDialog = new PinPromptDialogFactory();
+            this.PinPromptDialog = new PinPromptDialogFactory(pluginConfiguration);
             this.SmartcardOperationDialog = new SmartcardOperationDialogFactory(pluginConfiguration);
             this.SmartcardRequiredDialog = new SmartcardRequiredDialogFactory(this);
         }
