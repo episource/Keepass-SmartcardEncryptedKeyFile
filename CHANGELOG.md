@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.4.2 (pending)
+- Add [option](README.md#disable-the-remember-pin-feature) to disable Remember PIN Feature ([#18](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile/issues/18))
+
 ## v1.4.1 (2026-09-02)
 - Choose correct crypto provider if `KeyNumber != 0` ([#17](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile/issues/17))
 - Improve WinAPI error reporting
