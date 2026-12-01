@@ -170,11 +170,15 @@ Important: this script deletes the contents of `outdir` and `objdir` without ask
 ## Encrypted Key File location
 Starting with v1.4 of this plugin, the Encrypted Key File is normally embedded in the kdbx file (as a [public custom data header field][14]).
 
-Prior to v1.4, the Encrypted Key File was always written to a companion file, named after the database file with a `.ekf` extension.
+Prior to v1.4, the Encrypted Key File (EKF) was always written to a companion file, named after the database file with a .ekf extension.
 
-The `Tools > Edit Encrypted Key File` dialog automatically migrates between formats: there's no need to change the authorization — just open the dialog and select `OK`.
+Embedded storage is recommended for security reasons: The embedded EKF is protected against tampering by the KDBX header HMAC. External EKF files lack such integrity protection, allowing an attacker to inject malicious recipient certificates without detection. While injected certificates do not themselves enable an attacker to decrypt the EKF, they could trick the user into authorizing them when subsequently editing the EKF.
 
-Use the advanced configuration below in `KeePass.config.xml` to switch between `KDBX` embedded storage (the v1.4 default) and the `EXTERNAL` companion file:
+As a precaution, authorized certificates from an external EKF that are not installed locally are automatically deselected in the authorization dialog. Always verify their thumbprints before authorizing them again.
+
+The Tools > Edit Encrypted Key File dialog automatically migrates between storage formats: just open the dialog, review the authorization list and select OK.
+
+Use the advanced configuration below in KeePass.config.xml to switch between `KDBX` embedded storage (the v1.4 default) and the `EXTERNAL` companion file:
 
 ```xml
 <Configuration>

@@ -27,6 +27,7 @@ namespace EpiSource.KeePass.Ekf.UI {
             private readonly IOConnectionInfo dbPath;
             private readonly string defaultKeyFileName;
 
+            private readonly bool warnUntrustedAuthCandidates;
             private readonly EkfStorePrecedence? currentStore;
             private readonly EkfStorePrecedence storePrecedence;
 
@@ -36,7 +37,7 @@ namespace EpiSource.KeePass.Ekf.UI {
             
             private readonly KeyPairProviderDeviceEventUpdater updatingKeyPairProvider;
 
-            internal EditEncryptedKeyFileDialog(IOConnectionInfo dbPath, IUserKey activeDbKey, IKeyPairProvider authCandidates, bool permitNewKey, EkfStorePrecedence? currentStore, UIFactory uiFactory) {
+            internal EditEncryptedKeyFileDialog(IOConnectionInfo dbPath, IUserKey activeDbKey, IKeyPairProvider authCandidates, bool trustedAuthCandidates, bool permitNewKey, EkfStorePrecedence? currentStore, UIFactory uiFactory) {
                 this.dbPath = dbPath;
                 this.defaultKeyFileName = Path.GetFileName(dbPath.Path) + ".keyx";
                 this.activeDbKey = activeDbKey == null ? null : new LiveKeyDataStore(activeDbKey);
@@ -46,6 +47,7 @@ namespace EpiSource.KeePass.Ekf.UI {
 
                 this.currentStore = currentStore;
                 this.storePrecedence = uiFactory.PluginConfiguration.PreferredEkfStore;
+                this.warnUntrustedAuthCandidates = !trustedAuthCandidates && authCandidates.GetAuthorizedKeyPairs().Count > 0;
 
                 this.InitializeUI();
                 

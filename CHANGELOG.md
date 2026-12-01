@@ -2,6 +2,7 @@
 
 ## v1.4.2 (pending)
 - Add [option](README.md#disable-the-remember-pin-feature) to disable Remember PIN Feature ([#18](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile/issues/18))
+- Mitigate unintended authorization of injected recipient certificates when editing or migrating external Encrypted Key Files. Certificates not installed locally are now deselected by default and must be explicitly reauthorized after verifying their thumbprints ([#19](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile/issues/19)).
 
 ## v1.4.1 (2026-09-02)
 - Choose correct crypto provider if `KeyNumber != 0` ([#17](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile/issues/17))

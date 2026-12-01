@@ -42,7 +42,7 @@ namespace EpiSource.KeePass.Ekf.UI {
                         .DoCryptoWithMessagePumpShort(ct => DefaultKeyPairProvider.FromSystemKeyStore());
             }
 
-            var dialog = new EditEncryptedKeyFileDialog(dbPath, activeDbKey, keyPairProvider, true, currentStore, this.uiFactory);
+            var dialog = new EditEncryptedKeyFileDialog(dbPath, activeDbKey, keyPairProvider, false, true, currentStore, this.uiFactory);
             return dialog.ShowDialogAndGenerateEncryptionRequest();
         }
 
@@ -61,7 +61,7 @@ namespace EpiSource.KeePass.Ekf.UI {
             var keyPairProvider = ekfStore.ReadAsKeyProvider(this.uiFactory);
             var currentStore = ekfStore.DetermineEffectiveStore();
 
-            var dialog = new EditEncryptedKeyFileDialog(db.IOConnectionInfo,keyFile, keyPairProvider, false, currentStore, this.uiFactory);
+            var dialog = new EditEncryptedKeyFileDialog(db.IOConnectionInfo,keyFile, keyPairProvider, ekfStore.IsTrusted, false, currentStore, this.uiFactory);
             return dialog.ShowDialogAndGenerateEncryptionRequest();
         }
 

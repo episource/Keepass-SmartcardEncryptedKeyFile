@@ -142,6 +142,9 @@
     <value>Thumbprint: {0}</value>
     <comment>{0} is thumbprint</comment>
   </data>
+  <data name="EditEncryptedKeyFileDialog.WarningUntrustedCertsDisabled" xml:space="preserve">
+    <value>External EKF certificates not installed locally were deselected as untrusted. Verify their thumbprints before authorizing.</value>
+  </data>
   <data name="KeyPairExtension.KeyStateConnected" xml:space="preserve">
     <value>connected</value>
   </data>

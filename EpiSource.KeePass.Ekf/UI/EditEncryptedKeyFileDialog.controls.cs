@@ -62,6 +62,7 @@ namespace EpiSource.KeePass.Ekf.UI {
                 this.layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
                 this.layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
                 this.layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+                this.layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
                 this.layout.RowStyles.Add(new RowStyle(SizeType.Percent, height: 100.0f));
                 this.layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
                 this.Controls.Add(this.layout);
@@ -144,6 +145,19 @@ namespace EpiSource.KeePass.Ekf.UI {
                 btnExport.SplitDropDownMenu.Items.Add(btnImportKey);
 
                 this.layout.Controls.Add(btnExport, 4, 1);
+
+                if (this.warnUntrustedAuthCandidates) {
+                    var lblWarning = new Label {
+                        Text = Strings.EditEncryptedKeyFileDialog_WarningUntrustedCertsDisabled,
+                        AutoSize = true,
+                        Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top | AnchorStyles.Bottom,
+                        TextAlign = ContentAlignment.MiddleLeft,
+                        BackColor = Color.Gold,
+                        Padding = new Padding(3)
+                    };
+                    this.layout.Controls.Add(lblWarning, column: 0, row: 2);
+                    this.layout.SetColumnSpan(lblWarning, this.layout.ColumnCount);
+                }
             }
 
             // ReSharper disable once UnusedMember.Local
@@ -154,7 +168,7 @@ namespace EpiSource.KeePass.Ekf.UI {
                     BorderStyle = BorderStyle.Fixed3D,
                     Anchor = AnchorStyles.Left | AnchorStyles.Right
                 };
-                this.layout.Controls.Add(hLine, column: 0, row: 2);
+                this.layout.Controls.Add(hLine, column: 0, row: 3);
                 this.layout.SetColumnSpan(hLine, this.layout.ColumnCount);
             }
 
@@ -165,7 +179,7 @@ namespace EpiSource.KeePass.Ekf.UI {
                     TabStop = false,
                     Anchor = AnchorStyles.Left
                 };
-                this.layout.Controls.Add(this.lblValidationError, column: 0, row: 5);
+                this.layout.Controls.Add(this.lblValidationError, column: 0, row: 6);
                 this.layout.SetColumnSpan(this.lblValidationError, value: 2);
 
                 this.chkAnyKeyUsage = new CheckBox {
@@ -177,7 +191,7 @@ namespace EpiSource.KeePass.Ekf.UI {
                 this.chkAnyKeyUsage.CheckedChanged += (sender, args) => {
                     this.RefreshKeyListView();
                 };
-                this.layout.Controls.Add(this.chkAnyKeyUsage, column: 2, row: 5);
+                this.layout.Controls.Add(this.chkAnyKeyUsage, column: 2, row: 6);
 
                 this.btnOk = new Button {
                     Text = Strings.AnyUI_ButtonOK,
@@ -186,7 +200,7 @@ namespace EpiSource.KeePass.Ekf.UI {
                     Width = UIConstants.DefaultButtonWidth,
                     TabIndex = 0
                 };
-                this.layout.Controls.Add(this.btnOk, column: 3, row: 5);
+                this.layout.Controls.Add(this.btnOk, column: 3, row: 6);
                 this.AcceptButton = this.btnOk;
 
                 var btnCancel = new Button {
@@ -196,7 +210,7 @@ namespace EpiSource.KeePass.Ekf.UI {
                     Width = UIConstants.DefaultButtonWidth,
                     TabIndex = 1
                 };
-                this.layout.Controls.Add(btnCancel, column: 4, row: 5);
+                this.layout.Controls.Add(btnCancel, column: 4, row: 6);
                 this.CancelButton = btnCancel;
             }
 
@@ -226,7 +240,7 @@ namespace EpiSource.KeePass.Ekf.UI {
                 this.keyListView.Columns.Add(Strings.EditEncryptedKeyFileDialog_ColumnProvider, autoSizeHeader);
 
                 UIUtil.SetExplorerTheme(this.keyListView, false);
-                this.layout.Controls.Add(this.keyListView, 0, 4);
+                this.layout.Controls.Add(this.keyListView, 0, 5);
                 this.layout.SetColumnSpan(this.keyListView, this.layout.ColumnCount);
 
                 // Add every possible change/state value for proper sizing
@@ -347,6 +361,17 @@ namespace EpiSource.KeePass.Ekf.UI {
                         KeyPairModel.Authorization authorization;
                         if (changedAuthorizations.TryGetValue(thumbprint, out authorization)) {
                             m.NextAuthorization = authorization;
+                        } else if (this.warnUntrustedAuthCandidates && m.Provider == KeyPairModel.KeyProvider.EkfAuthorizationList) {
+                            // This key-pair was read from an untrusted EKF file and is not available locally:
+                            // The unencrypted content of an external EKF file can be tampered with. In contrast,
+                            // the content of an embedded EKF file (default starting from plugin version v4.1.0)
+                            // loaded from a fully unlocked database is protected against such modifications by
+                            // the KeePass header HMAC.
+                            // A malicious entry in the authorization list of an external EKF file can't be used
+                            // to decrypt the key file, but it could fool the user to authorize it on next update
+                            // of the authorization list. 
+                            // => warn the user about untrusted key-pairs and don't authorize them per default
+                            m.NextAuthorization = KeyPairModel.Authorization.Rejected;
                         }
                         
                         if (!this.chkAnyKeyUsage.Checked 

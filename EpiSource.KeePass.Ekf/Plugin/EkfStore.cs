@@ -39,6 +39,15 @@ namespace EpiSource.KeePass.Ekf.Plugin {
                 return this.config.PreferredEkfStore;
             }
         }
+
+        public bool IsTrusted {
+            get {
+                return this.DetermineEffectiveStore() == EkfStorePrecedence.KDBX 
+                       // UserKeyCount is zero when DB was opened by LoadHeader
+                       // LoadHeader can't verify the Header HMAC, verification depends on unlocked master key
+                       && this.db != null && this.db.IsOpen && this.db.MasterKey != null && this.db.MasterKey.UserKeyCount > 0;
+            }
+        }
         
         public void Clear() {
             this.ClearEmbeddedEkf();
