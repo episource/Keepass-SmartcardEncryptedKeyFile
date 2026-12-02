@@ -1,12 +1,20 @@
 # Changelog
 
-## v1.4.2 (pending)
+## v1.4.2 (2026-12-02)
 - Add [option](README.md#disable-the-remember-pin-feature) to disable Remember PIN Feature ([#18](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile/issues/18))
 - Mitigate unintended authorization of injected recipient certificates when editing or migrating external Encrypted Key Files. Certificates not installed locally are now deselected by default and must be explicitly reauthorized after verifying their thumbprints ([#19](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile/issues/19)).
+
+### Known Issues
+- Smart Card operations / unlocking an encrypted key file fails (with Exception dialog) if YubiKey Authenticator is running in parallel (note: only when using windows builtin smart card driver, issue does not occur if YubiKey minidriver is installed)
+- Incompatible with Windows [Smart App Control](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/smart-app-control)
 
 ## v1.4.1 (2026-09-02)
 - Choose correct crypto provider if `KeyNumber != 0` ([#17](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile/issues/17))
 - Improve WinAPI error reporting
+
+### Known Issues
+- Smart Card operations / unlocking an encrypted key file fails (with Exception dialog) if YubiKey Authenticator is running in parallel (note: only when using windows builtin smart card driver, issue does not occur if YubiKey minidriver is installed)
+- Incompatible with Windows [Smart App Control](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/smart-app-control)
 
 ## v1.4.0 (2026-08-08)
 - Embed EKF into KDBX file
@@ -16,6 +24,7 @@
 
 ### Known Issues
 - Smart Card operations / unlocking an encrypted key file fails (with Exception dialog) if YubiKey Authenticator is running in parallel (note: only when using windows builtin smart card driver, issue does not occur if YubiKey minidriver is installed)
+- Incompatible with Windows [Smart App Control](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/smart-app-control)
 
 ## v1.3.6 (2026-08-01)
 - Last release not supporting EKF embedded into KDBX headers
@@ -24,6 +33,7 @@
 
 ### Known Issues
 - Smart Card operations / unlocking an encrypted key file fails (with Exception dialog) if YubiKey Authenticator is running in parallel (note: only when using windows builtin smartcard driver, issue does not occur if YubiKey minidriver is installed)
+- Incompatible with Windows [Smart App Control](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/smart-app-control)
 
 ## v1.3.5 (2026-07-24)
 - Show only certificates permitted by their key usage extension (optional, the dialog has a check box do bypass filter)
@@ -34,6 +44,7 @@
 ### Known Issues
 - Smart Card operations / unlocking an encrypted key file fails (with Exception dialog) if YubiKey Authenticator is running in parallel (note: only when using windows builtin smartcard driver, issue does not occur if YubiKey minidriver is installed)
 - `Tools > Edit Encrypted Key File` entry has wrong state if databases with and without EKF are loaded
+- Incompatible with Windows [Smart App Control](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/smart-app-control)
 
 ## v1.3.4 (2026-07-01) [Revoked - [#12](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile/issues/12)]
 (revoked)
@@ -46,6 +57,7 @@
 ### Known Issues
 - Smart Card operations / unlocking an encrypted key file fails (with Exception dialog) if YubiKey Authenticator is running in parallel (note: only when using windows builtin smartcard driver, issue does not occur if YubiKey minidriver is installed)
 - `Tools > Edit Encrypted Key File` entry has wrong state if databases with and without EKF are loaded
+- Incompatible with Windows [Smart App Control](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/smart-app-control)
 
 ## v1.3.2 (2026-03-01)
 - Fix more issues when tokens/cards are inserted or removed while "Smartcard required" dialog is shown
@@ -54,6 +66,7 @@
 - Smart Card operations / unlocking an encrypted key file fails (with Exception dialog) if YubiKey Authenticator is running in parallel (note: only when using windows builtin smartcard driver, issue does not occur if YubiKey minidriver is installed)
 - Exporting the key when generating / modifying the encrypted key file fails on secure desktop ([#8](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile/issues/8))
 - `Tools > Edit Encrypted Key File` entry has wrong state if databases with and without EKF are loaded
+- Incompatible with Windows [Smart App Control](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/smart-app-control)
 
 ## v1.3.1 (2026-02-22)
 - Fix NullReferenceException when token is inserted/removed while "Smartcard required" dialog is shown
@@ -63,6 +76,7 @@
 - Still Erratic behavior when tokens/cards are inserted or removed while "Smartcard required" dialog is shown or about to open
 - Exporting the key when generating / modifying the encrypted key file fails on secure desktop ([#8](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile/issues/8))
 - `Tools > Edit Encrypted Key File` entry has wrong state if databases with and without EKF are loaded
+- Incompatible with Windows [Smart App Control](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/smart-app-control)
 
 ## v1.3.0 (2026-02-16)
 - Allow to configure smart card worker process bootstrap behavior for enterprise environments with strict threat protection - see [README](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile?tab=readme-ov-file#threat-protection-interference-failed-to-start-unblocker-process-wasnt-ready-within-s---non-default-unblocker-bootstrap-mode) and [#4](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile/issues/4).
@@ -72,6 +86,7 @@
 - Erratic behavior when tokens/cards are inserted or removed while "Smartcard required" dialog is shown or about to open (including possible NullReferenceException)
 - Exporting the key when generating / modifying the encrypted key file fails on secure desktop ([#8](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile/issues/8))
 - `Tools > Edit Encrypted Key File` entry has wrong state if databases with and without EKF are loaded
+- Incompatible with Windows [Smart App Control](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/smart-app-control)
 
 ## v1.2.1 (2026-01-19)
 - Add support for ECC521 key pairs (see also [#3](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile/issues/3))
@@ -80,6 +95,7 @@
 ### Known Issues
 - Smart Card operations / unlocking an encrypted key file fails (with Exception dialog) if YubiKey Authenticator is running in parallel (note: only when using windows builtin smartcard driver, issue does not occur if YubiKey minidriver is installed)
 - `Tools > Edit Encrypted Key File` entry has wrong state if databases with and without EKF are loaded
+- Incompatible with Windows [Smart App Control](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/smart-app-control)
 
 ## v1.2.0 (2026-01-01)
 - Add support for ECC key pairs (requires YubiKey minidriver)
@@ -90,6 +106,7 @@
 - Smart Card operations / unlocking an encrypted key file fails (with Exception dialog) if YubiKey Authenticator is running in parallel (note: only when using windows builtin smartcard driver, issue does not occur if YubiKey minidriver is installed)
 - ECC521 not supported - Access Violation Exception - see [#3](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile/issues/3)
 - `Tools > Edit Encrypted Key File` entry has wrong state if databases with and without EKF are loaded
+- Incompatible with Windows [Smart App Control](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/smart-app-control)
 
 ## v1.1.0 (2025-10-31)
 - Fix compatibility with [Win11 2025-10 Update KB5066835](https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-25h2#3697msgdesc) ([#2](https://github.com/episource/Keepass-SmartcardEncryptedKeyFile/issues/2))
@@ -99,6 +116,7 @@
 - Smart Card operations / unlocking an encrypted key file fails (with Exception dialog) if YubiKey Authenticator is running in parallel (note: only when using windows builtin smartcard driver, issue does not occur if YubiKey minidriver is installed)
 - Loading PINs first remembered with v1.1.0 of this plugin fails with message "Unsupported credential protection scheme."
 - `Tools > Edit Encrypted Key File` entry has wrong state if databases with and without EKF are loaded
+- Incompatible with Windows [Smart App Control](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/smart-app-control)
 
 ## v1.0.0 (2025-02-21)
 - Add custom PIN prompt with universal support for secure desktop
@@ -107,6 +125,7 @@
 ### Known Issues
 - Incompatible with [Win11 2025-10 Update KB5066835](https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-25h2#3697msgdesc): no smartcard / yubikey found
 - `Tools > Edit Encrypted Key File` entry has wrong state if databases with and without EKF are loaded
+- Incompatible with Windows [Smart App Control](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/smart-app-control)
 
 ## v0.3.0 (2025-02-01)
 - Set owner and description of native windows PIN prompt without hacks & workarounds
